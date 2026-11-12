@@ -1,47 +1,54 @@
-# Octabam
+# ilia · octabam
 
-*A love letter to the Octatrack*
+Eight Octatrack remixes for live sampling and sound design: a **base**
+family with Tim Hastie’s SYNTH MACHINE, and a **cx** family with
+[Complex Oscillator](reference/modules/cxosc.md) instead. Every image
+keeps [Scope](reference/modules/scope.md),
+[Copy Project](reference/modules/copy-project.md), DARK REV and stock
+COMPRESSOR, then swaps the space and glitch slots —
+[Void](reference/modules/void.md), [Shatter](reference/modules/shatter.md),
+[Stuttr](reference/modules/stuttr.md),
+[Resonator](reference/modules/resonator.md).
 
-Octabam adds community-built features to the Elektron Octatrack's operating
-system (OS 1.40C), including Kits, templates, expanded scenes and parameter
-locks, USB audio and MIDI, and new effects. You build it in your browser from
-your own copy of OS 1.40C and install it from a CF card or over MIDI. This site
-covers **version 0.6.1** and its three remixes: [Octabam](remix-octabam.md),
-[Octabam Verbs](remix-octabam-verbs.md), and
-[Octabam Bus](remix-octabam-bus.md). Octabam is unofficial community software;
-see [About](about.md).
+Built with [octabam](https://sambanks.github.io/octabam/) from your own
+OS 1.40C. This site is the builder and the fork-module notes; the general
+manual, safety and FAQ stay upstream.
 
-## Unofficial firmware
+[**Build an image →**](web-builder.md)
+· [Credits](#credits)
+· [Upstream manual](https://sambanks.github.io/octabam/)
+· [Safety & FAQ](https://sambanks.github.io/octabam/safety.html)
 
-Octabam is unofficial firmware and is not made, endorsed, or supported by
-Elektron. Installing it is generally safe, and you can revert to stock OS at
-any time ([Safety and Recovery](safety.md)). Elektron is not responsible for any
-damage to your Octatrack.
+Unofficial community firmware; not made, endorsed or supported by Elektron.
 
-## Get started
+## The two families
 
-1. Choose a remix: [Octabam](remix-octabam.md) keeps all stock effects and adds
-   new ones, [Octabam Verbs](remix-octabam-verbs.md) replaces the stock reverbs,
-   and [Octabam Bus](remix-octabam-bus.md) adds a shared delay and reverb bus.
-2. [Build and install](web-builder.md) the image.
-3. Read the [Octabam Manual](reference/manual/index.md), which covers all three
-   remixes and notes which remixes include each feature.
+| | Machine | What you pick next |
+|---|---|---|
+| **base\*** | Tim’s SYNTH MACHINE | Space + glitch: Void / Shatter / Stuttr / Resonator combinations |
+| **cx\*** | Complex Oscillator (panel **CX OSC**) | Same space + glitch matrix; no SYNTH MACHINE (same machine-list hooks) |
 
-## Everyday use
+Always on both: Scope, Copy Project, DARK REV, stock COMPRESSOR. PLATE and
+SPRING are harvested so the inserts fit. No tape echo, no sidechain — stock
+compressor stays.
 
-- Save templates or change defaults: [BRAIN](reference/manual/brain/index.md)
-- Assign a saved sound setup to a pattern: [Kits and patterns](reference/manual/parts/kits.md)
-- Lock parameters on an effect's second page: [Page 2 parameter locks](reference/manual/parts/plocks-p2.md)
-- Control MIDI tracks with scenes: [MIDI scenes](reference/manual/parts/midi-scenes.md)
-- Record MAIN and CUE on a computer: [USB audio and MIDI](reference/manual/midi-usb/usb.md)
-- Look up any effect or feature: the [manual](reference/manual/index.md)
+Open [Build](web-builder.md), pick a lettered remix, flash the `.bin` /
+`.syx`, or boot an `.RMX` on a unit that already runs octabam.
 
-## Reading this manual
+## Why the split exists
 
-This manual covers what Octabam adds to stock OS and assumes you are already
-familiar with tracks, Parts, patterns, scenes, and the front panel. **Bold
-labels** refer to controls and menu items. Arrows show menu paths, such as
-**PROJ → BRAIN → TEMPLATES**. A plus sign indicates a key combination: hold
-**FUNC** while pressing the other key. Commands and filenames appear in
-`monospace`. Screen illustrations are captured from the firmware with example
-values.
+- **Complex Oscillator** is a local two-operator FM machine with a sine
+  wavefolder, derived from Tim’s FM SYNTH engine. It is not an edit of the
+  SYNTH MACHINE submodule, and it cannot share an image with it.
+- **Scope** overlays TUNER’s **DOWN+TEMPO** entry when both are present.
+  TUNER remains Tim’s.
+- Everything else in CORE — Kits, scenes, USB, Kyoti workflow modules,
+  and the rest in [Credits](#credits) — is still those authors’ work.
+
+## Credits
+
+Every non-stock module that appears in at least one `base*` / `cx*` image,
+plus the modules documented on this site. Authors and URLs come from each
+module's `manifest.py`.
+
+--8<-- "reference/_credits-shipped.md"
