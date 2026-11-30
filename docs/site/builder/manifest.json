@@ -1,9 +1,9 @@
 {
  "version": "v0.4",
- "commit": "838284a61e9074ec4f57752f3e640573423c0917",
+ "commit": "01f33ee283f27454d0ad306969ba5f3255c2642d",
  "dev": true,
- "build": "K7",
- "date": "2026-11-26",
+ "build": "K8",
+ "date": "2026-11-30",
  "alwaysOn": [
   "PATTERN MUTE",
   "LOAD METER",
@@ -53,11 +53,11 @@
   {
    "name": "cx-reson",
    "title": "cx-reson",
-   "version": "OCTABAMK7",
-   "imageName": "CX-RESON K7",
+   "version": "OCTABAMK8",
+   "imageName": "CX-RESON K8",
    "patch": "patches/cx-reson.obp",
-   "patchBytes": 140208,
-   "sha256": "ec049cd4e3f533ea20234b118b714b7a3b5624eb391f3841d627b3c7173305d0",
+   "patchBytes": 140267,
+   "sha256": "9aaec8e8f7cb497ed2e7a89462e44e2a105d7bc6d9e4ad66377afe8fe116e92d",
    "features": [
     "RESONATOR",
     "SHATTER"
@@ -66,11 +66,11 @@
   {
    "name": "cx-vres",
    "title": "cx-vres",
-   "version": "OCTABAMK7",
-   "imageName": "CX-VRES K7",
+   "version": "OCTABAMK8",
+   "imageName": "CX-VRES K8",
    "patch": "patches/cx-vres.obp",
-   "patchBytes": 140514,
-   "sha256": "0fd2b179713ba80efbedb81f235a8076405a3294a1f15e414331203115ae3382",
+   "patchBytes": 142020,
+   "sha256": "a66c3888615cb1bb459e4589120080b6cf9ec39249e60ff0505b05f6bc014f3b",
    "features": [
     "RESONATOR",
     "VOID"

@@ -1,7 +1,7 @@
 | VOID panel icons. The feedback bitmap and widget calling convention are
 | the same as SHATTER; the KEY switch is the sidechain nine-position switch.
         .text
-        .global wid_hpf, wid_fdbk, fmt_key, void_key_widget
+        .global void_wid_hpf, void_wid_fdbk, fmt_key, void_key_widget
         .set STOCK_WIDGET, 0x400479b4
         .set BLIT, 0x400128a8
         .set SPRINTF, 0x40013a08
@@ -22,10 +22,10 @@ fmt_key_ok:
 void_key_widget:
         jmp     sw9_widget
 
-wid_hpf:
+void_wid_hpf:
         moveq   #0,%d0
         bra     wid
-wid_fdbk:
+void_wid_fdbk:
         moveq   #1,%d0
         bra     wid
 
