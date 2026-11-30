@@ -2,7 +2,7 @@
 
 PHASER is harvested so RESONATOR and VOID both place; same pattern as cx-vres
 without the personal ColdFire modules. octabam-verbs keeps RESONATOR at
-TRANSIENT at 19); RESONATOR at 17 so VOID (18) and RESONATOR both place.
+priority 31 (TRANSIENT owns 17); this carrier proves the VOID + RESONATOR layout.
 """
 from remix.schema import Evidence, Level, Remix
 from remix import stock
