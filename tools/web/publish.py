@@ -61,6 +61,10 @@ def main():
     ap.add_argument("--out", default="out/web")
     ap.add_argument("--tree", help="build in this checkout (default: the one this script is in)")
     ap.add_argument("--dev", action="store_true", help="allow a tree that is not clean at origin/main (manifest says so)")
+    ap.add_argument("--only", action="append", default=[], metavar="REMIX",
+                    help="publish a subset (repeatable); default is every BUILDER remix")
+    ap.add_argument("--install", action="store_true",
+                    help="with --dev, copy patches and manifest into docs/site/builder/")
     args = ap.parse_args()
     global TREE
     if args.tree:
@@ -81,8 +85,14 @@ def main():
     (out / "patches").mkdir(parents=True, exist_ok=True)
     version = f"OCTABAM{args.build}"
     stock = stock_path.read_bytes()
+    names = remixes()
+    if args.only:
+        missing = [n for n in args.only if n not in names]
+        if missing:
+            sys.exit(f"webpatch: unknown remix {missing!r}")
+        names = [n for n in names if n in args.only]
     rows = []
-    for remix in remixes():
+    for remix in names:
         print(f"== {remix}", flush=True)
         subprocess.run(["make", "image", f"REMIX={remix}", f"BUILD={args.build}"], cwd=TREE, check=True)
         name = image_name(remix, args.build)
@@ -110,7 +120,7 @@ def main():
                 "remixes": rows}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
     print(f"wrote {args.out}/manifest.json for {commit[:8]}")
-    if manifest["dev"]:
+    if manifest["dev"] and not args.install:
         return
     shutil.rmtree(SITE / "patches", ignore_errors=True)
     shutil.copytree(out / "patches", SITE / "patches")

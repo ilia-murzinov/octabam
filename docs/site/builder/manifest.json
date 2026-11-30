@@ -1,9 +1,9 @@
 {
  "version": "v0.4",
- "commit": "01f33ee283f27454d0ad306969ba5f3255c2642d",
+ "commit": "bac388f23323bf616a3a8593507fcbf4f8a9314b",
  "dev": true,
  "build": "K8",
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "alwaysOn": [
   "PATTERN MUTE",
   "LOAD METER",
@@ -33,6 +33,11 @@
   ],
   "cx-vres": [
    "RESONATOR",
+   "VOID"
+  ],
+  "ilia-all": [
+   "RESONATOR",
+   "SHATTER",
    "VOID"
   ]
  },
@@ -69,10 +74,24 @@
    "version": "OCTABAMK8",
    "imageName": "CX-VRES K8",
    "patch": "patches/cx-vres.obp",
-   "patchBytes": 142020,
-   "sha256": "a66c3888615cb1bb459e4589120080b6cf9ec39249e60ff0505b05f6bc014f3b",
+   "patchBytes": 142013,
+   "sha256": "b6ad0fd8e06b2dc93b65dbe6ca9fc673146ca9eed48432a7798a3c356476faac",
    "features": [
     "RESONATOR",
+    "VOID"
+   ]
+  },
+  {
+   "name": "ilia-all",
+   "title": "ilia-all",
+   "version": "OCTABAMK8",
+   "imageName": "ILIA-ALL K8",
+   "patch": "patches/ilia-all.obp",
+   "patchBytes": 144140,
+   "sha256": "4fd86ab18ebb0e143f868fbdbc0766c66ab819ce2a90c906192536eb9cd7d963",
+   "features": [
+    "RESONATOR",
+    "SHATTER",
     "VOID"
    ]
   }
