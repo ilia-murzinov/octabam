@@ -282,9 +282,15 @@ async function main() {
   const go = el("button", { id: "ob-go", textContent: "Build", disabled: true });
   const status = el("p", { id: "ob-status", role: "status" });
   const links = el("p", { id: "ob-links" });
-  const built = el("p", { className: "ob-meta" },
-    `octabam ${manifest.version} · commit ${manifest.commit.slice(0, 8)} · ${manifest.date}` +
-    (manifest.dev ? " (dev)" : ""));
+  // Panel / RMX identity (ILIA-ALL L2), not the release tag (v0.4).
+  const builtLabel = () => {
+    const r = metaOf();
+    const name = r.imageName || r.version ||
+      (manifest.build != null && manifest.build !== "" ? `OCTABAM${manifest.build}` : "octabam");
+    return `${name} · commit ${manifest.commit.slice(0, 8)} · ${manifest.date}` +
+      (manifest.dev ? " (dev)" : "");
+  };
+  const built = el("p", { className: "ob-meta" }, builtLabel());
 
   const syncPickHighlight = () => {
     root.querySelectorAll(".ob-features tr[data-remix]").forEach((tr) => {
@@ -297,6 +303,7 @@ async function main() {
   if (!single) {
     dropdown = remixDropdown(rows, (name) => {
       selected = name;
+      built.textContent = builtLabel();
       syncPickHighlight();
     });
     formKids.push(dropdown.root);
@@ -321,6 +328,7 @@ async function main() {
       const pick = () => {
         selected = tr.dataset.remix;
         dropdown.setValueQuiet(selected);
+        built.textContent = builtLabel();
         syncPickHighlight();
       };
       tr.addEventListener("click", pick);
