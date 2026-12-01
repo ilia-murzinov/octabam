@@ -25,6 +25,7 @@ A remix is a named selection of modules; `make image REMIX=<name> BUILD=<n>` bui
 | [`cx-reson`](cx-reson/README.md) | CORE + STEM REC + CX OSC + RESONATOR + SHATTER + SCOPE + DARK REV + DELAY + COPY PROJECT + stock COMP. |
 | [`cx-stuttr`](cx-stuttr/README.md) | CORE + STEM REC + CX OSC + VOID + STUTTR + SCOPE + DARK REV + DELAY + COPY PROJECT + stock COMP. |
 | [`cx-vres`](cx-vres/README.md) | CORE + STEM REC + CX OSC + RESONATOR + KEYBUS + VOID + SCOPE + DARK REV + DELAY + COPY PROJECT + stock COMP. |
+| [`ilia-all`](ilia-all/README.md) | CORE + STEM REC + CX OSC + SHATTER + RESONATOR + VOID + SCOPE + SCREEN + DARK REV + DELAY + COPY PROJECT + SIDECHAIN. |
 | [`octabam`](octabam/README.md) | The core ColdFire modules, SCOPE and TUNER, every other ColdFire module that fits, all 14 stock effects, and SPECTRUM, CHARACTER and MODULATION, loaded on demand, with COMPRESSOR's side-chain. |
 | [`octabam-verbs`](octabam-verbs/README.md) | octabam with VERBERATION and its PLATE, ROOM and HALL rows in place of PLATE REV, SPRING REV and DARK REV: the core ColdFire modules and every other ColdFire module that fits, the 11 other stock effects, and SPECTRUM, CHARACTER, MODULATION, SHATTER and COMPRESSOR's side-chain loaded on demand, with VIBRATO, TRANSIENT and RESONATOR resident in the reverbs' words. |
 

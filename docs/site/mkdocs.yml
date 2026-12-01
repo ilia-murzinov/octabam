@@ -8,6 +8,7 @@ use_directory_urls: false
 exclude_docs: |
   reference/_remix-*.md
   reference/_credits-shipped.md
+  reference/_builder-modules.md
   reference/modules.md
   usage/*.md
   manual/*.md

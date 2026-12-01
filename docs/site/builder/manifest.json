@@ -1,12 +1,11 @@
 {
  "version": "v0.4",
- "commit": "bac388f23323bf616a3a8593507fcbf4f8a9314b",
+ "commit": "1df10ccb76e9e3cd9ec2dc304f46cf0e4edb83eb",
  "dev": true,
- "build": "K8",
+ "build": "L0",
  "date": "2026-12-01",
  "alwaysOn": [
   "PATTERN MUTE",
-  "LOAD METER",
   "FRAME GUARD",
   "REMOTE",
   "SCOPE",
@@ -15,26 +14,14 @@
   "CX OSC",
   "SEQ",
   "PERSISTENT BUFFERS",
-  "RND NAME"
- ],
- "featureRows": [
+  "RND NAME",
   "VOID",
   "RESONATOR",
-  "SHATTER"
+  "SHATTER",
+  "SIDECHAIN_COMPRESSOR"
  ],
+ "featureRows": [],
  "features": {
-  "cx": [
-   "SHATTER",
-   "VOID"
-  ],
-  "cx-reson": [
-   "RESONATOR",
-   "SHATTER"
-  ],
-  "cx-vres": [
-   "RESONATOR",
-   "VOID"
-  ],
   "ilia-all": [
    "RESONATOR",
    "SHATTER",
@@ -43,52 +30,13 @@
  },
  "remixes": [
   {
-   "name": "cx",
-   "title": "cx",
-   "version": "OCTABAMK7",
-   "imageName": "CX K7",
-   "patch": "patches/cx.obp",
-   "patchBytes": 141623,
-   "sha256": "e44102b42f333bfb88aa5dd86857d4c4eca64674e6e179b36ff2c8881d61802f",
-   "features": [
-    "SHATTER",
-    "VOID"
-   ]
-  },
-  {
-   "name": "cx-reson",
-   "title": "cx-reson",
-   "version": "OCTABAMK8",
-   "imageName": "CX-RESON K8",
-   "patch": "patches/cx-reson.obp",
-   "patchBytes": 140267,
-   "sha256": "9aaec8e8f7cb497ed2e7a89462e44e2a105d7bc6d9e4ad66377afe8fe116e92d",
-   "features": [
-    "RESONATOR",
-    "SHATTER"
-   ]
-  },
-  {
-   "name": "cx-vres",
-   "title": "cx-vres",
-   "version": "OCTABAMK8",
-   "imageName": "CX-VRES K8",
-   "patch": "patches/cx-vres.obp",
-   "patchBytes": 142013,
-   "sha256": "b6ad0fd8e06b2dc93b65dbe6ca9fc673146ca9eed48432a7798a3c356476faac",
-   "features": [
-    "RESONATOR",
-    "VOID"
-   ]
-  },
-  {
    "name": "ilia-all",
    "title": "ilia-all",
-   "version": "OCTABAMK8",
-   "imageName": "ILIA-ALL K8",
+   "version": "OCTABAML0",
+   "imageName": "ILIA-ALL L0",
    "patch": "patches/ilia-all.obp",
-   "patchBytes": 144140,
-   "sha256": "4fd86ab18ebb0e143f868fbdbc0766c66ab819ce2a90c906192536eb9cd7d963",
+   "patchBytes": 145514,
+   "sha256": "47ddfb7a455b77c25fdd21dcba473ccf5b92e376c01f1bc7490f8e76ad6f635f",
    "features": [
     "RESONATOR",
     "SHATTER",

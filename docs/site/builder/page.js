@@ -274,6 +274,7 @@ async function main() {
 
   let selected = rows[0].name;
   const metaOf = () => rows.find((r) => r.name === selected) || rows[0];
+  const single = rows.length === 1;
 
   const file = el("input", { type: "file", id: "ob-file", accept: ".zip,.syx", hidden: true });
   const choose = el("button", { type: "button", id: "ob-choose", textContent: "Choose OS file…" });
@@ -291,39 +292,47 @@ async function main() {
     });
   };
 
-  const dropdown = remixDropdown(rows, (name) => {
-    selected = name;
-    syncPickHighlight();
-  });
-
-  const matrix = featureTable(manifest, rows);
-  const form = el("div", { className: "ob-form" },
-    dropdown.root,
+  const formKids = [];
+  let dropdown = null;
+  if (!single) {
+    dropdown = remixDropdown(rows, (name) => {
+      selected = name;
+      syncPickHighlight();
+    });
+    formKids.push(dropdown.root);
+  }
+  formKids.push(
     el("div", { className: "ob-field" },
       el("span", { className: "ob-hint" }, "OS 1.40C (.zip or .syx)"),
       choose, chosen, file),
     go,
     status, links, built);
+  const form = el("div", { className: "ob-form" }, ...formKids);
   const kids = [];
-  if (matrix) kids.push(matrix);
+  if (!single) {
+    const matrix = featureTable(manifest, rows);
+    if (matrix) kids.push(matrix);
+  }
   kids.push(form);
   root.replaceChildren(...kids);
 
-  root.querySelectorAll(".ob-features tr[data-remix]").forEach((tr) => {
-    const pick = () => {
-      selected = tr.dataset.remix;
-      dropdown.setValueQuiet(selected);
-      syncPickHighlight();
-    };
-    tr.addEventListener("click", pick);
-    tr.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        pick();
-      }
+  if (!single) {
+    root.querySelectorAll(".ob-features tr[data-remix]").forEach((tr) => {
+      const pick = () => {
+        selected = tr.dataset.remix;
+        dropdown.setValueQuiet(selected);
+        syncPickHighlight();
+      };
+      tr.addEventListener("click", pick);
+      tr.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          pick();
+        }
+      });
     });
-  });
-  syncPickHighlight();
+    syncPickHighlight();
+  }
 
   choose.addEventListener("click", () => file.click());
   file.addEventListener("change", () => {

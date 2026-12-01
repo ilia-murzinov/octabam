@@ -1,22 +1,25 @@
 # Build
 
-Build a **cx**, **cx-reson**, **cx-vres**, or **ilia-all** image from your own Octatrack
-OS 1.40C in this browser tab. The OS file is read locally. Nothing is
-uploaded. See [who wrote what](index.md#credits) before you credit a
-feature.
+Build an **ilia-all** image from your own Octatrack OS 1.40C in this
+browser tab. The OS file is read locally. Nothing is uploaded. See
+[what's in ilia-all](index.md#whats-in-ilia-all) and
+[who wrote what](index.md#credits) before you credit a feature.
 
-Every build includes [Scope](reference/modules/scope.md),
-[Copy Project](reference/modules/copy-project.md), DARK REV,
+The image is one stack: my inserts and tools
+([Void](reference/modules/void.md),
+[SHATTER](reference/modules/shatter.md),
+[Resonator](reference/modules/resonator.md),
 [Complex Oscillator](reference/modules/cxosc.md),
 [SEQ](reference/modules/seq.md),
+[Scope](reference/modules/scope.md),
+[Copy Project](reference/modules/copy-project.md),
 [Persistent Buffers](reference/modules/persistent-buffers.md),
-[Rnd Name](reference/modules/rnd-name.md), PATTERN MUTE, LOAD METER,
-FRAME GUARD and REMOTE. Stock COMPRESSOR stays available. PLATE and SPRING
-are harvested in every remix. PHASER is harvested in `cx` and `cx-vres`
-so VOID and RESONATOR fit. **ilia-all** adds all three inserts and harvests
-more stock FX for space. VOID keeps its own menu row
-(stock **COMB FILTER** stays available where the remix lists it). The matrix
-below shows the insert choices: VOID / SHATTER / RESONATOR.
+[Rnd Name](reference/modules/rnd-name.md)), Kyoti's side-chain on
+COMPRESSOR's row, the community CORE modules, and the stock FX the remix
+keeps. KEYBUS and LOAD METER are out so resident SIDECHAIN fits (VOID does
+not need KEYBUS). EQUALIZER and DJ EQ are harvested so VOID still fits.
+The full Mine / Community / Stock lists live on the
+[home page](index.md#whats-in-ilia-all).
 
 General install, safety and FAQ:
 [upstream Build and Install](https://sambanks.github.io/octabam/web-builder.html),
