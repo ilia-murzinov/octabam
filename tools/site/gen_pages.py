@@ -233,10 +233,34 @@ def _module_link(m, *, site_keys: set[str]) -> str:
     return f"[{name}]({_module_url(m)})"
 
 
+def _builder_harvest(listed: set[str]) -> list[str]:
+    """Stock FX off both choosers. Needs MAIN OS for the real layout.
+
+    Pages CI has only an ephemeral zero stub, so `stock.harvested` raises.
+    Fall back to the stock FX table minus listed keys (and stock_dsp
+    replacements), skipping MULTIBCOMP (not a harvestable donor run).
+    """
+    from remix import stock
+    try:
+        return sorted(stock.harvested(listed), key=str.lower)
+    except ValueError:
+        keep = set(listed)
+        mods = registry.modules()
+        for k in listed:
+            m = mods.get(k)
+            if (m is not None and m.menu is not None
+                    and m.menu.stock_dsp and m.menu.replaces):
+                keep.add(m.menu.replaces)
+        return sorted(
+            (e.key for e in stock.MODULES
+             if e.key not in keep and e.key != "MULTIBCOMP"),
+            key=str.lower,
+        )
+
+
 def builder_inventory_page(mods) -> str:
     """Mine / community / stock inventory for every BUILDER_REMIXES image."""
     import release
-    from remix import stock
 
     builders = tuple(getattr(release, "BUILDER_REMIXES", ()) or ())
     if not builders:
@@ -250,9 +274,8 @@ def builder_inventory_page(mods) -> str:
         r = registry.remix(n)
         keys |= set(r.modules)
         listed |= set(r.modules) | set(r.fx1 or ())
-    harvested = sorted(stock.harvested(listed), key=str.lower)
-    # Stock kept = every stock effect the harvest leaves alone that this
-    # remix names on either chooser (modules and/or fx1).
+    harvested = _builder_harvest(listed)
+    # Stock kept = every stock effect named on either chooser.
     stock_named = {k for k in listed if k in mods and mods[k].is_stock}
 
     mine, community, kept_stock = [], [], []
@@ -345,16 +368,14 @@ def _display_author(m) -> tuple[str, str]:
 def shipped_credits_page(mods) -> str:
     """Author → modules as plain linked lists for BUILDER_REMIXES only."""
     import release
-    from remix import stock
     keys: set[str] = set()
     listed: set[str] = set()
     for n in getattr(release, "BUILDER_REMIXES", ()) or ():
         r = registry.remix(n)
         keys |= set(r.modules)
         listed |= set(r.modules) | set(r.fx1 or ())
-    # Stock FX kept via fx1-only rows (e.g. COMB FILTER) still ship.
-    gone = stock.harvested(listed)
-    keys |= {k for k in listed if k in mods and mods[k].is_stock and k not in gone}
+    # Stock FX on either chooser (modules and/or fx1) still ship.
+    keys |= {k for k in listed if k in mods and mods[k].is_stock}
     by: dict[str, list] = {}
     author_md: dict[str, str] = {}
     for key in keys:
