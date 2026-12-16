@@ -7,8 +7,8 @@ stage; the dry signal is unaffected by the gate.
 ## Access
 
 Select a track, press FX2, and choose VERBERATION from the chooser. It is
-included in [Octabam Verbs](../../remix-octabam-verbs.md), replacing the three
-stock reverbs.
+included in [Octabam Verbs](https://sambanks.github.io/octabam/remix-octabam-verbs.html), replacing
+the three stock reverbs.
 
 VERBERATION has four modes (ROOM, PLATE, HALL, and 80S), selected with TYPE on
 page 2. Each mode changes the reverb algorithm, and switching TYPE also loads

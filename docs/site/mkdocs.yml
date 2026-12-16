@@ -34,6 +34,9 @@ nav:
   # modules that image carries. Grouped by what they are on the unit.
   - Home: index.md
   - Build: web-builder.md
+  - Manual:
+      - Introduction: reference/manual/index.md
+      - Credits: reference/manual/credits.md
   - Effects:
       - Resonator: reference/modules/resonator.md
       - SHATTER: reference/modules/shatter.md
