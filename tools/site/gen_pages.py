@@ -492,7 +492,28 @@ def main(quiet: bool = False) -> int:
             jobs[f"modules/{m.name}.md"] = module_page(m, mods, manual_page)
         for name, r in official:
             jobs[f"_remix-{name}.md"] = "\n".join(gen_manual.remix_table(name, book)) + "\n"
-        jobs.update(gen_manual.main(mods, official))
+        manual_pages = gen_manual.main(mods, official)
+        if not official:
+            manual_pages = {
+                "manual/index.md": "\n".join((
+                    "# Manual",
+                    "",
+                    "This fork documents its builder and personal modules here. The upstream Octabam manual,",
+                    "installation guide, and safety notes live on the [Octabam site](https://sambanks.github.io/octabam/).",
+                    "",
+                    "Build the [ilia-all image](../../web-builder.md) from your own OS 1.40C, or return to the",
+                    "[home page](../../index.md).",
+                    "",
+                )),
+                "manual/credits.md": "\n".join((
+                    "# Credits",
+                    "",
+                    "The [home page](../../index.md#credits) lists every module shipped in ilia-all and credits its author.",
+                    "Each personal module page also names its author.",
+                    "",
+                )),
+            }
+        jobs.update(manual_pages)
         for name, text in sorted(jobs.items()):
             (OUT / name).parent.mkdir(parents=True, exist_ok=True)
             (OUT / name).write_text(text)
